@@ -5,6 +5,7 @@ import WestonsShowcase from "@/components/WestonsShowcase";
 import AchievementsSection from "@/components/AchievementsSection";
 import BrandsPortfolio from "@/components/BrandsPortfolio";
 import SiteFooter from "@/components/SiteFooter";
+import { PARTNER_LOGOS } from "@/lib/siteConfig";
 
 export const metadata = {
   title: "Brands & Portfolio | Moon Wings Trading LLC",
@@ -38,6 +39,38 @@ export default function BrandsPage() {
       <WestonsShowcase />
       <AchievementsSection />
       <BrandsPortfolio />
+
+      {/* Full Retail & Brand Partners Grid */}
+      <section id="partners" className="py-20 sm:py-24 bg-[#f6efe0]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-12">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#c80e13] mb-2">
+              Our Retail &amp; Trade Network
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase text-[#14110f] leading-[0.95]">
+              Leading Outlets &amp;{" "}
+              <span className="text-[#c80e13]">Brand Partners</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {PARTNER_LOGOS.map((src, idx) => (
+              <div
+                key={src}
+                className="rounded-2xl bg-white p-4 h-28 sm:h-32 shadow-sm border border-black/5 flex items-center justify-center hover:shadow-md hover:-translate-y-0.5 transition-all"
+              >
+                <img
+                  src={src}
+                  alt={`Moon Wings Partner ${idx + 1}`}
+                  loading="lazy"
+                  className="max-w-full max-h-full object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <SiteFooter />
     </main>
   );

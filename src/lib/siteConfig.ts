@@ -172,3 +172,8 @@ export const OMAN_REGIONS = [
     highlight: false,
   },
 ];
+
+export const PARTNER_LOGOS = Array.from({ length: 23 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return `/images/brands/brand-${num}.jpeg`;
+});

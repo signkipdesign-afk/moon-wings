@@ -13,6 +13,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { MCCOY_FLAVOURS, OMAN_REGIONS } from "@/lib/siteConfig";
+import LeadingBrandsMarquee from "@/components/LeadingBrandsMarquee";
 
 const COMPACT_SERVICES = [
   {
@@ -355,7 +356,10 @@ export default function HomeSections() {
         </div>
       </section>
 
-      {/* 4. COMPACT SERVICES & OMAN PRESENCE HIGHLIGHTS */}
+      {/* 4. LEADING BRANDS & RETAIL PARTNERS MARQUEE */}
+      <LeadingBrandsMarquee />
+
+      {/* 5. COMPACT SERVICES & OMAN PRESENCE HIGHLIGHTS */}
       <section className="py-24 bg-[#fffcf4]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
