@@ -156,8 +156,8 @@ export default function HeroScrollCanvas() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=420%",
-          scrub: 0.45,
+          end: "+=330%",
+          scrub: 0.4,
           pin: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -168,13 +168,13 @@ export default function HeroScrollCanvas() {
         },
       });
 
-      // Scrub image sequence from frame 0 to 149 across the first 72% of scroll
+      // Scrub image sequence from frame 0 to 149 across the first 85% of scroll
       tl.to(
         playhead,
         {
           frame: FRAME_COUNT - 1,
           ease: "none",
-          duration: 0.72,
+          duration: 0.85,
           onUpdate: () => renderFrame(playhead.frame),
         },
         0
@@ -184,7 +184,7 @@ export default function HeroScrollCanvas() {
       if (beat1Ref.current) {
         tl.to(
           beat1Ref.current,
-          { opacity: 0, y: -40, duration: 0.14, ease: "power2.in" },
+          { opacity: 0, y: -40, duration: 0.16, ease: "power2.in" },
           0.06
         );
       }
@@ -194,12 +194,12 @@ export default function HeroScrollCanvas() {
         tl.fromTo(
           beat2Ref.current,
           { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" },
-          0.24
+          { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" },
+          0.28
         ).to(
           beat2Ref.current,
-          { opacity: 0, y: -36, duration: 0.12, ease: "power2.in" },
-          0.44
+          { opacity: 0, y: -36, duration: 0.14, ease: "power2.in" },
+          0.5
         );
       }
 
@@ -208,13 +208,13 @@ export default function HeroScrollCanvas() {
         tl.fromTo(
           beat3Ref.current,
           { opacity: 0, y: 44 },
-          { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" },
-          0.56
+          { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" },
+          0.68
         );
       }
 
-      // Hold the final end screen pinned cleanly so users see it fully before next section
-      tl.to({}, { duration: 0.3 }, 0.7);
+      // Brief hold on the end screen before smoothly advancing to the next section
+      tl.to({}, { duration: 0.15 }, 0.85);
     }, section);
 
     return () => {
