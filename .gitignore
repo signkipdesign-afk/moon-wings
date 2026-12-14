@@ -29,6 +29,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local media sources
+*.mp4
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
