@@ -156,8 +156,8 @@ export default function HeroScrollCanvas() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=330%",
-          scrub: 0.4,
+          end: "+=180%",
+          scrub: 0.35,
           pin: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -168,13 +168,13 @@ export default function HeroScrollCanvas() {
         },
       });
 
-      // Scrub image sequence from frame 0 to 149 across the first 85% of scroll
+      // Scrub image sequence from frame 0 to 149 across the first 90% of scroll
       tl.to(
         playhead,
         {
           frame: FRAME_COUNT - 1,
           ease: "none",
-          duration: 0.85,
+          duration: 0.9,
           onUpdate: () => renderFrame(playhead.frame),
         },
         0
@@ -199,7 +199,7 @@ export default function HeroScrollCanvas() {
         ).to(
           beat2Ref.current,
           { opacity: 0, y: -36, duration: 0.14, ease: "power2.in" },
-          0.5
+          0.52
         );
       }
 
@@ -209,12 +209,12 @@ export default function HeroScrollCanvas() {
           beat3Ref.current,
           { opacity: 0, y: 44 },
           { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" },
-          0.68
+          0.72
         );
       }
 
       // Brief hold on the end screen before smoothly advancing to the next section
-      tl.to({}, { duration: 0.15 }, 0.85);
+      tl.to({}, { duration: 0.1 }, 0.9);
     }, section);
 
     return () => {
