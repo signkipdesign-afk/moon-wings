@@ -200,7 +200,7 @@ export default function HomeSections() {
           </div>
 
           {/* Animated Scrolling WebP Beverage Lineup */}
-          <div className="relative max-w-6xl mx-auto mb-12">
+          <div className="relative -mx-5 sm:mx-auto max-w-6xl mb-12">
             <CocaColaCarousel />
             <div className="mt-4 flex flex-wrap justify-center gap-2.5">
               {[
