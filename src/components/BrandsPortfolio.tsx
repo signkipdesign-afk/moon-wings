@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Sparkles, ArrowUpRight, Droplets } from "lucide-react";
 import { MCCOY_FLAVOURS } from "@/lib/siteConfig";
+import CocaColaCarousel from "@/components/CocaColaCarousel";
 
 export default function BrandsPortfolio() {
   const [selectedId, setSelectedId] = useState(MCCOY_FLAVOURS[0].id);
@@ -182,12 +183,8 @@ export default function BrandsPortfolio() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center">
-            <img
-              src="/images/cutouts/cocacola-lineup.png"
-              alt="Coca-Cola, Sprite, Sprite Lemon & Mint, and Arwa Drinking Water"
-              className="w-full max-h-[280px] object-contain drop-shadow-[0_22px_32px_rgba(0,0,0,0.45)]"
-            />
+          <div className="lg:col-span-5 overflow-hidden rounded-2xl bg-[#1f0708]/70 border border-white/10">
+            <CocaColaCarousel />
           </div>
         </div>
       </div>

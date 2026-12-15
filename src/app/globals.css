@@ -70,3 +70,48 @@ body {
 .marquee-group:hover .animate-marquee-right {
   animation-play-state: paused;
 }
+
+@keyframes coke-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-even {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-odd {
+  0%,
+  100% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-1.5deg);
+  }
+}
+
+.animate-coke-scroll {
+  animation: coke-scroll 26s linear infinite;
+}
+
+.coke-stage:hover .animate-coke-scroll {
+  animation-play-state: paused;
+}
+
+.animate-float-even {
+  animation: float-even 3.8s ease-in-out infinite;
+}
+
+.animate-float-odd {
+  animation: float-odd 4.2s ease-in-out infinite;
+}

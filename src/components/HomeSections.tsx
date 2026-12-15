@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { MCCOY_FLAVOURS, OMAN_REGIONS } from "@/lib/siteConfig";
 import LeadingBrandsMarquee from "@/components/LeadingBrandsMarquee";
+import CocaColaCarousel from "@/components/CocaColaCarousel";
 
 const COMPACT_SERVICES = [
   {
@@ -198,19 +199,16 @@ export default function HomeSections() {
             </p>
           </div>
 
-          {/* Transparent PNG Beverage Lineup */}
-          <div className="relative max-w-4xl mx-auto mb-12 py-4">
-            <div className="pointer-events-none absolute inset-x-12 bottom-2 h-16 bg-[#c80e13]/35 blur-2xl rounded-full" />
-            <img
-              src="/images/cutouts/cocacola-lineup.png"
-              alt="Coca-Cola, Sprite, Sprite Lemon & Mint, and Arwa Drinking Water"
-              className="relative z-10 w-full max-h-[300px] sm:max-h-[360px] object-contain mx-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.65)]"
-            />
-            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+          {/* Animated Scrolling WebP Beverage Lineup */}
+          <div className="relative max-w-6xl mx-auto mb-12">
+            <CocaColaCarousel />
+            <div className="mt-4 flex flex-wrap justify-center gap-2.5">
               {[
                 "Coca-Cola",
+                "Coca-Cola Light",
                 "Sprite",
                 "Sprite Lemon & Mint",
+                "Canada Dry",
                 "Arwa Drinking Water",
               ].map((drink) => (
                 <span
