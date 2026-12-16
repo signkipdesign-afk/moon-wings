@@ -202,14 +202,20 @@ export default function HomeSections() {
           {/* Animated Scrolling WebP Beverage Lineup */}
           <div className="relative -mx-5 sm:mx-auto max-w-6xl mb-12">
             <CocaColaCarousel />
-            <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
               {[
                 "Coca-Cola",
-                "Coca-Cola Light",
+                "Coca-Cola Zero",
                 "Sprite",
                 "Sprite Lemon & Mint",
+                "Fanta",
+                "Thums Up",
                 "Canada Dry",
-                "Arwa Drinking Water",
+                "Schweppes",
+                "Powerade",
+                "Smartwater",
+                "Costa Coffee",
+                "Arwa",
               ].map((drink) => (
                 <span
                   key={drink}

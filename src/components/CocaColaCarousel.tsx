@@ -56,7 +56,7 @@ export default function CocaColaCarousel() {
     const track = trackRef.current;
     if (!track) return;
     pauseTemporarily(3000);
-    track.scrollBy({ left: direction * 220, behavior: "smooth" });
+    track.scrollBy({ left: direction * 240, behavior: "smooth" });
   };
 
   return (
@@ -68,7 +68,7 @@ export default function CocaColaCarousel() {
         setIsPaused(false);
       }}
     >
-      {/* Ambient crimson glow beneath the bottles — blends softly with section */}
+      {/* Ambient crimson glow beneath the brand cards */}
       <div className="pointer-events-none absolute inset-x-10 bottom-4 h-20 bg-[#c80e13]/30 blur-3xl rounded-full" />
 
       {/* Scrollable Track with transparent edge-fade mask */}
@@ -93,33 +93,23 @@ export default function CocaColaCarousel() {
         onMouseUp={() => {
           isDraggingRef.current = false;
         }}
-        className="edge-fade-mask no-scrollbar flex overflow-x-auto items-end gap-6 sm:gap-10 px-8 py-4 cursor-grab active:cursor-grabbing touch-pan-x"
+        className="edge-fade-mask no-scrollbar flex overflow-x-auto items-center gap-5 sm:gap-7 px-8 py-6 cursor-grab active:cursor-grabbing touch-pan-x"
       >
-        {[...COCACOLA_PRODUCTS, ...COCACOLA_PRODUCTS].map((src, idx) => {
+        {[...COCACOLA_PRODUCTS, ...COCACOLA_PRODUCTS].map((item, idx) => {
           const isEven = idx % 2 === 0;
           return (
             <div
-              key={`coke-${idx}`}
-              className="group relative flex flex-col items-center justify-end h-56 sm:h-72 w-28 sm:w-36 shrink-0"
+              key={`${item.name}-${idx}`}
+              className={`group relative shrink-0 w-44 sm:w-52 h-28 sm:h-32 rounded-3xl bg-white/95 p-5 shadow-xl shadow-black/40 border border-white/25 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,224,27,0.28)] ${
+                isEven ? "animate-float-even" : "animate-float-odd"
+              }`}
             >
-              {/* Hover / tap glow */}
-              <div className="pointer-events-none absolute inset-2 rounded-full bg-[#ffe01b]/25 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-300" />
-
-              <div
-                className={`relative z-10 h-48 sm:h-64 flex items-end justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-2 ${
-                  isEven ? "animate-float-even" : "animate-float-odd"
-                }`}
-              >
-                <img
-                  src={src}
-                  alt={`Beverage Product ${(idx % COCACOLA_PRODUCTS.length) + 1}`}
-                  draggable={false}
-                  className="max-h-full w-auto object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.65)]"
-                />
-              </div>
-
-              {/* Subtle floor reflection shadow */}
-              <div className="w-16 sm:w-20 h-2.5 mt-2 rounded-full bg-black/55 blur-sm group-hover:w-24 group-hover:bg-[#ffe01b]/30 transition-all duration-300" />
+              <img
+                src={item.src}
+                alt={item.name}
+                draggable={false}
+                className="max-h-full max-w-full object-contain"
+              />
             </div>
           );
         })}
@@ -130,7 +120,7 @@ export default function CocaColaCarousel() {
         <button
           type="button"
           onClick={() => scrollByStep(-1)}
-          aria-label="Scroll products left"
+          aria-label="Scroll brands left"
           className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/80 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -141,7 +131,7 @@ export default function CocaColaCarousel() {
         <button
           type="button"
           onClick={() => scrollByStep(1)}
-          aria-label="Scroll products right"
+          aria-label="Scroll brands right"
           className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/80 transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />

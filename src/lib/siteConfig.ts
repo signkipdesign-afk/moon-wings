@@ -178,7 +178,17 @@ export const PARTNER_LOGOS = Array.from({ length: 23 }, (_, i) => {
   return `/images/brands/brand-${num}.jpeg`;
 });
 
-export const COCACOLA_PRODUCTS = Array.from({ length: 10 }, (_, i) => {
-  const num = String(i + 1).padStart(2, "0");
-  return `/images/cocacola/product-${num}.webp`;
-});
+export const COCACOLA_PRODUCTS = [
+  { name: "Coca-Cola", src: "/images/cocacola/en_coca-cola_logo_350x180.webp" },
+  { name: "Coca-Cola Zero", src: "/images/cocacola/coca_cola_zero_logo_v2.webp" },
+  { name: "Sprite", src: "/images/cocacola/sprite_logo.webp" },
+  { name: "Sprite Lemon & Mint", src: "/images/cocacola/sprite_lemon_mint_logo.webp" },
+  { name: "Fanta", src: "/images/cocacola/fanta_logo_v2.webp" },
+  { name: "Arwa Drinking Water", src: "/images/cocacola/en_arwa_logo_500x180_v1.webp" },
+  { name: "Thums Up", src: "/images/cocacola/thums_up_logo_v2.webp" },
+  { name: "Canada Dry", src: "/images/cocacola/canada_dry_logo.webp" },
+  { name: "Schweppes", src: "/images/cocacola/schweppes_logo_v2.webp" },
+  { name: "Powerade", src: "/images/cocacola/powerade_logo_new.webp" },
+  { name: "Smartwater", src: "/images/cocacola/smartwater_logo.webp" },
+  { name: "Costa Coffee", src: "/images/cocacola/costa_logo.webp" },
+];
